@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-sql"
+version = "0.1.0"
+description = "Read-only Python CLI tool that introspects SQLite or PostgreSQL schemas and translates natural-language questions into guarded parameterized SELECT queries via xAI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1.7",
+    "openai>=1.50.0",
+    "psycopg[binary]>=3.2.0",
+    "rich>=13.7.0",
+    "sqlglot>=25.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+grok-sql = "grok_sql.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
